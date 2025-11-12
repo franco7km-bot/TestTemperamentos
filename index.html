@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Test de los 4 Temperamentos</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { text-align: center; }
+    .question { margin-bottom: 15px; }
+    button { margin-top: 20px; padding: 10px 20px; font-size: 16px; }
+    .result { margin-top: 30px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Test de los 4 Temperamentos</h1>
+  <form id="temperamentForm">
+
+    <!-- Colérico -->
+    <h2>Colérico</h2>
+    <div class="question"><label><input type="checkbox" name="colerico"> Soy una persona decidida.</label></div>
+    <div class="question"><label><input type="checkbox" name="colerico"> Me gusta liderar grupos.</label></div>
+    <div class="question"><label><input type="checkbox" name="colerico"> Tomo decisiones rápido.</label></div>
+    <div class="question"><label><input type="checkbox" name="colerico"> Me gusta tener el control.</label></div>
+    <div class="question"><label><input type="checkbox" name="colerico"> Soy competitivo.</label></div>
+    <div class="question"><label><input type="checkbox" name="colerico"> Suelo ser directo al hablar.</label></div>
+    <div class="question"><label><input type="checkbox" name="colerico"> No me rindo fácilmente.</label></div>
+    <div class="question"><label><input type="checkbox" name="colerico"> Me irrito cuando algo no sale bien.</label></div>
+    <div class="question"><label><input type="checkbox" name="colerico"> Me gusta tomar riesgos.</label></div>
+    <div class="question"><label><input type="checkbox" name="colerico"> Soy muy activo y enérgico.</label></div>
+
+    <!-- Sanguíneo -->
+    <h2>Sanguíneo</h2>
+    <div class="question"><label><input type="checkbox" name="sanguineo"> Disfruto conocer gente nueva.</label></div>
+    <div class="question"><label><input type="checkbox" name="sanguineo"> Soy extrovertido.</label></div>
+    <div class="question"><label><input type="checkbox" name="sanguineo"> Me gusta ser el centro de atención.</label></div>
+    <div class="question"><label><input type="checkbox" name="sanguineo"> Soy optimista.</label></div>
+    <div class="question"><label><input type="checkbox" name="sanguineo"> Me río con facilidad.</label></div>
+    <div class="question"><label><input type="checkbox" name="sanguineo"> Hablo mucho y con entusiasmo.</label></div>
+    <div class="question"><label><input type="checkbox" name="sanguineo"> Me adapto fácilmente a nuevas situaciones.</label></div>
+    <div class="question"><label><input type="checkbox" name="sanguineo"> Soy espontáneo.</label></div>
+    <div class="question"><label><input type="checkbox" name="sanguineo"> Disfruto de las fiestas y reuniones.</label></div>
+    <div class="question"><label><input type="checkbox" name="sanguineo"> Hago amigos rápidamente.</label></div>
+
+    <!-- Flemático -->
+    <h2>Flemático</h2>
+    <div class="question"><label><input type="checkbox" name="flematico"> Soy una persona tranquila.</label></div>
+    <div class="question"><label><input type="checkbox" name="flematico"> Prefiero evitar conflictos.</label></div>
+    <div class="question"><label><input type="checkbox" name="flematico"> Escucho más de lo que hablo.</label></div>
+    <div class="question"><label><input type="checkbox" name="flematico"> Soy paciente.</label></div>
+    <div class="question"><label><input type="checkbox" name="flematico"> Me cuesta tomar decisiones rápidas.</label></div>
+    <div class="question"><label><input type="checkbox" name="flematico"> Me adapto bien a los demás.</label></div>
+    <div class="question"><label><input type="checkbox" name="flematico"> Suelo mantener la calma en situaciones difíciles.</label></div>
+    <div class="question"><label><input type="checkbox" name="flematico"> Me incomoda ser el centro de atención.</label></div>
+    <div class="question"><label><input type="checkbox" name="flematico"> Prefiero la estabilidad.</label></div>
+    <div class="question"><label><input type="checkbox" name="flematico"> Soy constante en lo que hago.</label></div>
+
+    <!-- Melancólico -->
+    <h2>Melancólico</h2>
+    <div class="question"><label><input type="checkbox" name="melancolico"> Soy perfeccionista.</label></div>
+    <div class="question"><label><input type="checkbox" name="melancolico"> Pienso mucho antes de actuar.</label></div>
+    <div class="question"><label><input type="checkbox" name="melancolico"> Soy sensible a lo que pasa a mi alrededor.</label></div>
+    <div class="question"><label><input type="checkbox" name="melancolico"> Tengo un fuerte sentido del deber.</label></div>
+    <div class="question"><label><input type="checkbox" name="melancolico"> Me afectan las críticas.</label></div>
+    <div class="question"><label><input type="checkbox" name="melancolico"> Soy organizado.</label></div>
+    <div class="question"><label><input type="checkbox" name="melancolico"> Reflexiono mucho sobre las cosas.</label></div>
+    <div class="question"><label><input type="checkbox" name="melancolico"> Suelo preocuparme por el futuro.</label></div>
+    <div class="question"><label><input type="checkbox" name="melancolico"> Me gustan los detalles.</label></div>
+    <div class="question"><label><input type="checkbox" name="melancolico"> A veces me siento inseguro.</label></div>
+
+    <button type="button" onclick="calcular()">Calcular resultados</button>
+  </form>
+
+  <div class="result" id="resultados"></div>
+
+  <script>
+    function calcular() {
+      const conteo = { colerico: 0, sanguineo: 0, flematico: 0, melancolico: 0 };
+
+      // Contar las respuestas seleccionadas
+      document.querySelectorAll('input[type="checkbox"]:checked').forEach(input => {
+        conteo[input.name]++;
+      });
+
+      // Calcular total de respuestas marcadas
+      const totalMarcadas = conteo.colerico + conteo.sanguineo + conteo.flematico + conteo.melancolico;
+
+      let resultados = "";
+
+      if (totalMarcadas === 0) {
+        resultados = "No marcaste ninguna opción.";
+      } else {
+        for (let temp in conteo) {
+          let porcentaje = ((conteo[temp] / totalMarcadas) * 100).toFixed(1);
+          resultados += `${temp.charAt(0).toUpperCase() + temp.slice(1)}: ${porcentaje}%<br>`;
+        }
+      }
+
+      document.getElementById("resultados").innerHTML = resultados;
+    }
+  </script>
+</body>
+</html>
